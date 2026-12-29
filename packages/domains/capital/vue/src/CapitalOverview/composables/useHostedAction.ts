@@ -22,6 +22,11 @@ export const useHostedAction = (contractType: MaybeRefOrGetter<IContractType>) =
     const error = ref<Error>();
 
     const redirectToHostedAction = async (actionType: IMissingActionType) => {
+        if (actionType === 'signMandate') {
+            loadingAction.value = undefined;
+            return;
+        }
+
         const endpoint = actionType === 'AnaCredit' ? config.endpoints.anaCreditActionDetails : config.endpoints.signToSActionDetails;
 
         if (!endpoint) {

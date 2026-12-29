@@ -144,9 +144,24 @@ export const cashOutComponentManage = {
 };
 
 export const capitalComponentManage = {
+    addMandate: {
+        method: 'POST' as HttpMethod,
+        url: '{accountKey}/capital/grants/{grantReference}/mandate/directdebit',
+        versions: [1],
+    },
     anaCreditActionDetails: {
         method: 'GET' as HttpMethod,
         url: 'capital/grants/missingActions/anaCredit',
+        versions: [1],
+    },
+    getAccounts: {
+        method: 'GET' as HttpMethod,
+        url: 'accounts',
+        versions: [1],
+    },
+    getDirectDebitMandateCreationData: {
+        method: 'GET' as HttpMethod,
+        url: '{accountKey}/capital/grants/{grantReference}/mandate/directdebit',
         versions: [1],
     },
     createGrantOffer: {

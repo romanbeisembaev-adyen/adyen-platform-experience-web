@@ -1,6 +1,17 @@
 import {
+    ACTIONS_WITH_MANDATE_LOAN,
+    ALL_ACTIONS_LOAN,
     ANACREDIT_ACTION_DETAILS,
+    CAPITAL_SESSION_ACCOUNTS,
     CAPITAL_STATE_ACTIONS_LOAN,
+    CAPITAL_STATE_ACTIONS_WITH_MANDATE_LOAN,
+    CAPITAL_STATE_ACTIONS_WITH_MANDATE_US_LOAN,
+    CAPITAL_STATE_ALL_ACTIONS_LOAN,
+    CAPITAL_STATE_SINGLE_MANDATE_LOAN,
+    DIRECT_DEBIT_MANDATE_DATA_MULTI_EU,
+    DIRECT_DEBIT_MANDATE_DATA_MULTI_US,
+    DIRECT_DEBIT_MANDATE_DATA_SINGLE_EU,
+    SINGLE_MANDATE_ACTION_LOAN,
     CAPITAL_STATE_ACTIVE,
     CAPITAL_STATE_FIRST_TIME_ELIGIBLE_CASH_ADVANCE,
     CAPITAL_STATE_FIRST_TIME_ELIGIBLE_LOAN,
@@ -404,6 +415,144 @@ export const capitalOverviewHandlers = {
             withDelay(() => {
                 return HttpResponse.json(ANACREDIT_ACTION_DETAILS);
             })
+        ),
+    ],
+    actionsWithMandateLoan: [
+        http.get(
+            CAPITAL_ENDPOINTS.capitalState,
+            withDelay(() => HttpResponse.json(CAPITAL_STATE_ACTIONS_WITH_MANDATE_LOAN))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.grants,
+            withDelay(() => HttpResponse.json({ data: [ACTIONS_WITH_MANDATE_LOAN] }))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.onboardingConfiguration,
+            withDelay(() => HttpResponse.json(ONBOARDING_CONFIGURATION))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.accounts,
+            withDelay(() => HttpResponse.json({ data: CAPITAL_SESSION_ACCOUNTS }))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.directDebitMandate,
+            withDelay(() => HttpResponse.json(DIRECT_DEBIT_MANDATE_DATA_MULTI_EU))
+        ),
+        http.post(
+            CAPITAL_ENDPOINTS.directDebitMandate,
+            withDelay(() => new HttpResponse(null, { status: 204 }))
+        ),
+    ],
+    actionsWithMandateUSLoan: [
+        http.get(
+            CAPITAL_ENDPOINTS.capitalState,
+            withDelay(() => HttpResponse.json(CAPITAL_STATE_ACTIONS_WITH_MANDATE_US_LOAN))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.grants,
+            withDelay(() => HttpResponse.json({ data: [ACTIONS_WITH_MANDATE_LOAN] }))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.onboardingConfiguration,
+            withDelay(() => HttpResponse.json(ONBOARDING_CONFIGURATION))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.accounts,
+            withDelay(() => HttpResponse.json({ data: CAPITAL_SESSION_ACCOUNTS }))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.directDebitMandate,
+            withDelay(() => HttpResponse.json(DIRECT_DEBIT_MANDATE_DATA_MULTI_US))
+        ),
+        http.post(
+            CAPITAL_ENDPOINTS.directDebitMandate,
+            withDelay(() => new HttpResponse(null, { status: 204 }))
+        ),
+    ],
+    singleMandateActionLoan: [
+        http.get(
+            CAPITAL_ENDPOINTS.capitalState,
+            withDelay(() => HttpResponse.json(CAPITAL_STATE_SINGLE_MANDATE_LOAN))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.grants,
+            withDelay(() => HttpResponse.json({ data: [SINGLE_MANDATE_ACTION_LOAN] }))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.onboardingConfiguration,
+            withDelay(() => HttpResponse.json(ONBOARDING_CONFIGURATION))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.accounts,
+            withDelay(() => HttpResponse.json({ data: CAPITAL_SESSION_ACCOUNTS }))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.directDebitMandate,
+            withDelay(() => HttpResponse.json(DIRECT_DEBIT_MANDATE_DATA_SINGLE_EU))
+        ),
+        http.post(
+            CAPITAL_ENDPOINTS.directDebitMandate,
+            withDelay(() => new HttpResponse(null, { status: 204 }))
+        ),
+    ],
+    allActionsLoan: [
+        http.get(
+            CAPITAL_ENDPOINTS.capitalState,
+            withDelay(() => HttpResponse.json(CAPITAL_STATE_ALL_ACTIONS_LOAN))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.grants,
+            withDelay(() => HttpResponse.json({ data: [ALL_ACTIONS_LOAN] }))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.onboardingConfiguration,
+            withDelay(() => HttpResponse.json(ONBOARDING_CONFIGURATION))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.accounts,
+            withDelay(() => HttpResponse.json({ data: CAPITAL_SESSION_ACCOUNTS }))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.directDebitMandate,
+            withDelay(() => HttpResponse.json(DIRECT_DEBIT_MANDATE_DATA_MULTI_EU))
+        ),
+        http.post(
+            CAPITAL_ENDPOINTS.directDebitMandate,
+            withDelay(() => new HttpResponse(null, { status: 204 }))
+        ),
+    ],
+    hostedAllActionsLoan: [
+        http.get(
+            CAPITAL_ENDPOINTS.capitalState,
+            withDelay(() => HttpResponse.json(CAPITAL_STATE_ALL_ACTIONS_LOAN))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.grants,
+            withDelay(() => HttpResponse.json({ data: [ALL_ACTIONS_LOAN] }))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.onboardingConfiguration,
+            withDelay(() => new HttpResponse(null, { status: 204 }))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.signToS,
+            withDelay(() => HttpResponse.json(SIGN_TOS_ACTION_DETAILS))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.anaCredit,
+            withDelay(() => HttpResponse.json(ANACREDIT_ACTION_DETAILS))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.accounts,
+            withDelay(() => HttpResponse.json({ data: CAPITAL_SESSION_ACCOUNTS }))
+        ),
+        http.get(
+            CAPITAL_ENDPOINTS.directDebitMandate,
+            withDelay(() => HttpResponse.json(DIRECT_DEBIT_MANDATE_DATA_MULTI_EU))
+        ),
+        http.post(
+            CAPITAL_ENDPOINTS.directDebitMandate,
+            withDelay(() => new HttpResponse(null, { status: 204 }))
         ),
     ],
     errorHostedAction: [

@@ -12,6 +12,11 @@ export const GRANT_ACTION_CONFIGS: ActionConfigs = {
         eventLabel: 'Open AnaCredit information',
         successButtonLabelKey: 'capital.overview.grantItem.submitInformation.success',
     },
+    signMandate: {
+        buttonLabelKey: 'capital.overview.grantItem.setUpDirectDebit.label',
+        eventLabel: 'Open Direct Debit mandate',
+        successButtonLabelKey: 'capital.overview.grantItem.setUpDirectDebit.success',
+    },
 };
 
 export const sharedCapitalOverviewAnalyticsEventProperties = {

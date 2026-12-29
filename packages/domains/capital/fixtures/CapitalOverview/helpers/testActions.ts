@@ -31,3 +31,22 @@ export const finishTos = async (page: Page) => {
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: 'Finish' }).click();
 };
+
+export const completeDirectDebitMandate = async (page: Page, options: { accountIdentifier?: string; signerName?: string } = {}) => {
+    const dialog = page.getByRole('dialog');
+
+    if (options.accountIdentifier) {
+        await dialog.getByRole('combobox', { name: 'Bank account for direct debit' }).click();
+        await page.getByRole('option', { name: options.accountIdentifier }).click();
+    }
+
+    await dialog.getByRole('combobox', { name: 'Select signer' }).click();
+    if (options.signerName) {
+        await page.getByRole('option', { name: options.signerName }).click();
+    } else {
+        await page.getByRole('option').first().click();
+    }
+
+    await dialog.getByRole('checkbox').click();
+    await dialog.getByRole('button', { name: 'Submit', exact: true }).click();
+};

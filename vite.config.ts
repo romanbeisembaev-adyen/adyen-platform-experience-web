@@ -92,7 +92,7 @@ export default defineConfig(({ mode }) => {
         server: {
             host: app.host,
             port: app.port,
-            proxy: realApiProxies(api, mode),
+            proxy: realApiProxies(api),
         },
         test: {
             root: resolve(__dirname, '.'),

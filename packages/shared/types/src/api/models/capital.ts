@@ -1,6 +1,7 @@
 import { Schema } from '../utils';
 import { components as capitalGrantOffersComponents } from '../resources/CapitalGrantOffersResourceV2';
 import { components as capitalGrantsComponents } from '../resources/CapitalGrantsResourceV1';
+import { components as capitalMandateComponents } from '../resources/CapitalMandateResourceV1';
 import { components as capitalStateComponents } from '../resources/CapitalStateResourceV1';
 import { components as onboardingConfigurationComponents } from '../resources/OnboardingConfigurationResourceV1';
 
@@ -18,3 +19,7 @@ export type IOnboardingConfiguration = Schema<onboardingConfigurationComponents,
 export type INLCapitalFundsCollection = Schema<capitalGrantsComponents, 'NLCapitalFundsCollection'>;
 export type IUSCapitalFundsCollection = Schema<capitalGrantsComponents, 'USCapitalFundsCollection'>;
 export type IGBCapitalFundsCollection = Schema<capitalGrantsComponents, 'GBCapitalFundsCollection'>;
+export type IDirectDebitMandateCreationData = Schema<capitalMandateComponents, 'DirectDebitMandateCreationDataResponseDTO'>;
+export type IDirectDebitMandateSignatory = Schema<capitalMandateComponents, 'DirectDebitMandateSignatoryDTO'>;
+export type IDirectDebitMandateTransferInstrument = Schema<capitalMandateComponents, 'DirectDebitMandateTransferInstrumentDTO'>;
+export type ISignMandateRequest = Schema<capitalMandateComponents, 'SignMandateRequestDTO'>;

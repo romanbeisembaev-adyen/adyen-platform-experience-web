@@ -122,7 +122,7 @@ export interface components {
             type: components['schemas']['MissingActionType'];
         };
         /** @enum {string} */
-        MissingActionType: 'signToS' | 'AnaCredit';
+        MissingActionType: 'signToS' | 'AnaCredit' | 'signMandate';
         NLCapitalFundsCollection: Omit<
             WithRequired<components['schemas']['FundsCollectionDetailDTO'], 'beneficiaryName' | 'order' | 'region'>,
             'region'

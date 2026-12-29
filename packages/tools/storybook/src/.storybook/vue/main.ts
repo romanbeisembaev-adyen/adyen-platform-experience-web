@@ -69,7 +69,7 @@ const config: StorybookConfig = {
                 },
             },
             server: {
-                proxy: realApiProxies(api, mode),
+                proxy: realApiProxies(api),
             },
         });
     },

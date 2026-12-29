@@ -13,6 +13,8 @@ const props = defineProps<{
     grantId: string;
     missingActions: IMissingAction[];
     offerExpiresAt?: string;
+    onContactSupport?: () => void;
+    region?: string;
 }>();
 
 const emit = defineEmits<{
@@ -36,11 +38,23 @@ const isLoading = computed(() => !isPollingComplete.value || isFetchingOnboardin
                 v-if="onboardingConfiguration"
                 :contract-type="props.contractType"
                 :expiration-date="props.offerExpiresAt"
+                :grant-id="props.grantId"
                 :legal-entity-id="onboardingConfiguration.legalEntityId"
                 :missing-actions="missingActions"
+                :on-contact-support="props.onContactSupport"
+                :region="props.region"
                 @complete="emit('complete')"
             />
-            <HostedActions v-else :contract-type="props.contractType" :expiration-date="props.offerExpiresAt" :missing-actions="missingActions" />
+            <HostedActions
+                v-else
+                :contract-type="props.contractType"
+                :expiration-date="props.offerExpiresAt"
+                :grant-id="props.grantId"
+                :missing-actions="missingActions"
+                :on-contact-support="props.onContactSupport"
+                :region="props.region"
+                @complete="emit('complete')"
+            />
         </template>
     </div>
 </template>

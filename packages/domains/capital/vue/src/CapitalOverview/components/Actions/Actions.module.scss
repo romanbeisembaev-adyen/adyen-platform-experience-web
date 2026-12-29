@@ -5,3 +5,49 @@
     flex-direction: column;
     gap: style.token(spacer-060);
 }
+
+.actionButtons {
+    display: flex;
+    flex-direction: column;
+    gap: style.token(spacer-040);
+    margin-inline: auto;
+    max-width: 100%;
+    width: fit-content;
+}
+
+.actionButton {
+    width: 100%;
+}
+
+.actionButtons .actionButton.secondaryButton {
+    background-color: style.token(color-background-primary);
+
+    &:not(:focus-visible) {
+        box-shadow: inset 0 0 0 style.token(border-width-s) style.token(color-outline-secondary);
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            background-color: style.token(color-background-primary-hover);
+        }
+
+        &:hover:not(:focus-visible) {
+            box-shadow: inset 0 0 0 style.token(border-width-s) style.token(color-outline-secondary-hover);
+        }
+    }
+
+    &:active {
+        background-color: style.token(color-background-primary-active);
+    }
+
+    &:active:not(:focus-visible) {
+        box-shadow: inset 0 0 0 style.token(border-width-s) style.token(color-outline-secondary-active);
+    }
+}
+
+.hostedActionButtons {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: style.token(spacer-040);
+}

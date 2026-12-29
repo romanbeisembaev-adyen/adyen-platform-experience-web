@@ -27,6 +27,8 @@ import RepaymentModal from '../RepaymentDetails/RepaymentModal.vue';
 
 const props = defineProps<{
     grant: IGrant;
+    onContactSupport?: () => void;
+    region?: string;
 }>();
 
 const { i18n } = useCoreContext();
@@ -180,6 +182,8 @@ const closeRepaymentModal = () => {
                         :grant-id="props.grant.id"
                         :missing-actions="props.grant.missingActions"
                         :offer-expires-at="props.grant.offerExpiresAt"
+                        :on-contact-support="props.onContactSupport"
+                        :region="props.region"
                         @complete="handleActionsComplete"
                     />
                     <BentoAlert v-if="grantConfig.isPendingAlertVisible" :class="styles.alert" type="highlight">

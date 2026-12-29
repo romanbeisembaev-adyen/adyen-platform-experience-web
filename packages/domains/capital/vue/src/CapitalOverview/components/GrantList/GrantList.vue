@@ -57,7 +57,7 @@ const displayedGrants = computed(() => {
                 />
                 <ul :class="styles.list">
                     <li v-for="grant in displayedGrants" :key="grant.id" :class="styles.listItem">
-                        <GrantItem :grant="grant" />
+                        <GrantItem :grant="grant" :on-contact-support="props.onContactSupport" :region="props.capitalState.region" />
                     </li>
                 </ul>
             </template>

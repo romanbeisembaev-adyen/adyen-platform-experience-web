@@ -1,0 +1,65 @@
+@use '@integration-components/style' as style;
+
+.root {
+    display: flex;
+    flex-direction: column;
+    gap: style.token(spacer-070);
+}
+
+.headerSubtitle {
+    display: flex;
+    flex-direction: column;
+    gap: style.token(spacer-050);
+}
+
+.secondaryText {
+    color: style.token(color-label-secondary);
+}
+
+.intro {
+    display: flex;
+    flex-direction: column;
+    gap: style.token(spacer-050);
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: style.token(spacer-060);
+}
+
+.singleAccountField {
+    display: flex;
+    flex-direction: column;
+    gap: style.token(spacer-030);
+}
+
+.singleAccountLabel {
+    align-items: center;
+    display: flex;
+    gap: style.token(spacer-030);
+}
+
+.detailsList {
+    display: flex;
+    flex-direction: column;
+    gap: style.token(spacer-060);
+    margin: 0;
+}
+
+.detailItem {
+    display: flex;
+    flex-direction: column;
+    gap: style.token(spacer-020);
+}
+
+.detailTerm,
+.detailValue {
+    margin: 0;
+}
+
+.skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: style.token(spacer-060);
+}

@@ -65,3 +65,20 @@ export const finishTosAnalyticsEventProperties = {
     subCategory: 'ToS',
     label: 'Finish ToS',
 } as const;
+
+export const openDirectDebitMandateAnalyticsEventProperties = {
+    ...sharedGrantItemAnalyticsEventProperties,
+    label: 'Open Direct Debit mandate',
+} as const;
+
+export const dismissDirectDebitMandateAnalyticsEventProperties = {
+    ...sharedCapitalOverviewAnalyticsEventProperties,
+    subCategory: 'Direct Debit mandate',
+    label: 'Dismiss Direct Debit mandate',
+} as const;
+
+export const finishDirectDebitMandateAnalyticsEventProperties = {
+    ...sharedCapitalOverviewAnalyticsEventProperties,
+    subCategory: 'Direct Debit mandate',
+    label: 'Finish Direct Debit mandate',
+} as const;

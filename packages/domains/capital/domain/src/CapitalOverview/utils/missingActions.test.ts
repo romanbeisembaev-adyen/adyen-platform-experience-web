@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { IGrantsResponse } from '@integration-components/types';
-import { ACTIONS_LOAN, SINGLE_ACTION_LOAN } from '../../../../mocks/mock-data';
+import { ACTIONS_LOAN, ALL_ACTIONS_LOAN, SINGLE_ACTION_LOAN } from '../../../../mocks/mock-data';
 import { getMissingActions, getMissingActionsMetadata, getNextPollingInterval, shouldPollMissingActions } from './missingActions';
 
 const pollingConfig = {
@@ -40,27 +40,62 @@ describe('getMissingActionsMetadata', () => {
             primaryActionType: undefined,
         });
     });
+
+    test('prioritizes signToS before signMandate and marks completed once both are finished', () => {
+        const actionsWithMandate = [{ type: 'signToS' as const }, { type: 'signMandate' as const }];
+        expect(getMissingActionsMetadata(actionsWithMandate, [])).toEqual({ areActionsCompleted: false, primaryActionType: 'signToS' });
+        expect(getMissingActionsMetadata(actionsWithMandate, ['signToS'])).toEqual({
+            areActionsCompleted: false,
+            primaryActionType: 'signMandate',
+        });
+        expect(getMissingActionsMetadata(actionsWithMandate, ['signToS', 'signMandate'])).toEqual({
+            areActionsCompleted: true,
+            primaryActionType: undefined,
+        });
+    });
+
+    test('handles all 3 actions (AnaCredit, signMandate, signToS) and promotes the next incomplete action', () => {
+        const allActions = ALL_ACTIONS_LOAN.missingActions!;
+        expect(getMissingActionsMetadata(allActions, [])).toEqual({ areActionsCompleted: false, primaryActionType: 'AnaCredit' });
+        expect(getMissingActionsMetadata(allActions, ['AnaCredit'])).toEqual({ areActionsCompleted: false, primaryActionType: 'signMandate' });
+        expect(getMissingActionsMetadata(allActions, ['signToS', 'signMandate'])).toEqual({
+            areActionsCompleted: false,
+            primaryActionType: 'AnaCredit',
+        });
+        expect(getMissingActionsMetadata(allActions, ['AnaCredit', 'signMandate'])).toEqual({
+            areActionsCompleted: false,
+            primaryActionType: 'signToS',
+        });
+        expect(getMissingActionsMetadata(allActions, ['AnaCredit', 'signMandate', 'signToS'])).toEqual({
+            areActionsCompleted: true,
+            primaryActionType: undefined,
+        });
+    });
 });
 
 describe('shouldPollMissingActions', () => {
-    test('enables polling only when there is zero or one missing action', () => {
+    test('enables polling until all 3 unique action types are present', () => {
         expect(shouldPollMissingActions([])).toBe(true);
         expect(shouldPollMissingActions(SINGLE_ACTION_LOAN.missingActions!)).toBe(true);
-        expect(shouldPollMissingActions(ACTIONS_LOAN.missingActions!)).toBe(false);
+        expect(shouldPollMissingActions(ACTIONS_LOAN.missingActions!)).toBe(true);
+        expect(shouldPollMissingActions([{ type: 'signToS' }, { type: 'signToS' }, { type: 'signMandate' }])).toBe(true);
+        expect(shouldPollMissingActions(ALL_ACTIONS_LOAN.missingActions!)).toBe(false);
     });
 });
 
 describe('getNextPollingInterval', () => {
     const singleAction = SINGLE_ACTION_LOAN.missingActions!;
-    const multipleActions = ACTIONS_LOAN.missingActions!;
+    const twoActions = ACTIONS_LOAN.missingActions!;
+    const allThreeActions = ALL_ACTIONS_LOAN.missingActions!;
 
-    test('return polling interval by applying exponential backoff', () => {
+    test('returns polling interval by applying exponential backoff while fewer than 3 actions are found', () => {
         expect(getNextPollingInterval(singleAction, -1, 0, pollingConfig)).toBe(100);
         expect(getNextPollingInterval(singleAction, 1, 100, pollingConfig)).toBe(200);
+        expect(getNextPollingInterval(twoActions, 0, 0, pollingConfig)).toBe(100);
     });
 
-    test('return no interval when multiple actions are found or the duration limit is reached', () => {
-        expect(getNextPollingInterval(multipleActions, 0, 0, pollingConfig)).toBeUndefined();
+    test('returns no interval when all 3 actions are found or the duration limit is reached', () => {
+        expect(getNextPollingInterval(allThreeActions, 0, 0, pollingConfig)).toBeUndefined();
         expect(getNextPollingInterval(singleAction, 2, 100, pollingConfig)).toBeUndefined();
     });
 });

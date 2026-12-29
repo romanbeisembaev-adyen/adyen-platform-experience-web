@@ -94,6 +94,21 @@ export const SINGLE_ACTION_CASH_ADVANCE: IGrant = {
     missingActions: [{ type: 'signToS' }],
 };
 
+export const ACTIONS_WITH_MANDATE_LOAN: IGrant = {
+    ...PENDING_LOAN,
+    missingActions: [{ type: 'signMandate' }, { type: 'signToS' }],
+};
+
+export const SINGLE_MANDATE_ACTION_LOAN: IGrant = {
+    ...PENDING_LOAN,
+    missingActions: [{ type: 'signMandate' }],
+};
+
+export const ALL_ACTIONS_LOAN: IGrant = {
+    ...PENDING_LOAN,
+    missingActions: [{ type: 'AnaCredit' }, { type: 'signMandate' }, { type: 'signToS' }],
+};
+
 export const ACTIVE_LOAN: IGrant = {
     ...DEFAULT_LOAN,
     id: 'afedbe0e05e9',

@@ -1,5 +1,6 @@
 import { IOnboardingConfiguration } from '@integration-components/types';
 export * from './capitalState';
+export * from './directDebitMandate';
 export * from './grants';
 
 export const SIGN_TOS_ACTION_DETAILS = {

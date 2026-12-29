@@ -1,3 +1,4 @@
+export * from './directDebitMandate';
 export * from './grant';
 export * from './grants';
 export * from './missingActions';

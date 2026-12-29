@@ -272,6 +272,66 @@ export const SingleActionCashAdvance: ElementStory<typeof CapitalOverviewElement
     },
 };
 
+export const ActionsWithMandateLoan: ElementStory<typeof CapitalOverviewElement> = {
+    name: 'Actions with Direct Debit mandate - Loan (EU)',
+    args: {
+        mockedApi: true,
+    },
+    parameters: {
+        msw: {
+            handlers: capitalOverviewHandlers.actionsWithMandateLoan,
+        },
+    },
+};
+
+export const ActionsWithMandateUSLoan: ElementStory<typeof CapitalOverviewElement> = {
+    name: 'Actions with Direct Debit mandate - Loan (US)',
+    args: {
+        mockedApi: true,
+    },
+    parameters: {
+        msw: {
+            handlers: capitalOverviewHandlers.actionsWithMandateUSLoan,
+        },
+    },
+};
+
+export const SingleMandateActionLoan: ElementStory<typeof CapitalOverviewElement> = {
+    name: 'Single Direct Debit mandate action - Loan',
+    args: {
+        mockedApi: true,
+    },
+    parameters: {
+        msw: {
+            handlers: capitalOverviewHandlers.singleMandateActionLoan,
+        },
+    },
+};
+
+export const AllActionsLoan: ElementStory<typeof CapitalOverviewElement> = {
+    name: 'All actions (with Direct Debit mandate) - Loan',
+    args: {
+        mockedApi: true,
+    },
+    parameters: {
+        msw: {
+            handlers: capitalOverviewHandlers.allActionsLoan,
+        },
+    },
+};
+
+export const HostedAllActionsLoan: ElementStory<typeof CapitalOverviewElement> = {
+    name: 'Hosted all actions (with Direct Debit mandate) - Loan',
+    args: {
+        mockedApi: true,
+    },
+    parameters: {
+        msw: {
+            handlers: capitalOverviewHandlers.hostedAllActionsLoan,
+        },
+    },
+};
+
 export const HostedActions: ElementStory<typeof CapitalOverviewElement> = {
     name: 'Hosted actions',
     args: {

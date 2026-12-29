@@ -11,6 +11,9 @@ import {
     SINGLE_ACTION_CASH_ADVANCE,
     ACTIONS_LOAN,
     ACTIONS_CASH_ADVANCE,
+    ACTIONS_WITH_MANDATE_LOAN,
+    ALL_ACTIONS_LOAN,
+    SINGLE_MANDATE_ACTION_LOAN,
 } from './grants';
 import { UNSUPPORTED_CONTRACT_TYPE } from './contractType';
 
@@ -185,6 +188,27 @@ export const CAPITAL_STATE_SINGLE_ACTION_LOAN: ICapitalState = {
 export const CAPITAL_STATE_SINGLE_ACTION_CASH_ADVANCE: ICapitalState = {
     ...CAPITAL_STATE_DEFAULT_CASH_ADVANCE,
     activeOrPendingGrants: [SINGLE_ACTION_CASH_ADVANCE],
+};
+
+export const CAPITAL_STATE_ACTIONS_WITH_MANDATE_LOAN: ICapitalState = {
+    ...CAPITAL_STATE_DEFAULT_LOAN,
+    activeOrPendingGrants: [ACTIONS_WITH_MANDATE_LOAN],
+};
+
+export const CAPITAL_STATE_ACTIONS_WITH_MANDATE_US_LOAN: ICapitalState = {
+    ...CAPITAL_STATE_DEFAULT_LOAN,
+    activeOrPendingGrants: [ACTIONS_WITH_MANDATE_LOAN],
+    legalEntity: { region: 'US' },
+};
+
+export const CAPITAL_STATE_SINGLE_MANDATE_LOAN: ICapitalState = {
+    ...CAPITAL_STATE_DEFAULT_LOAN,
+    activeOrPendingGrants: [SINGLE_MANDATE_ACTION_LOAN],
+};
+
+export const CAPITAL_STATE_ALL_ACTIONS_LOAN: ICapitalState = {
+    ...CAPITAL_STATE_DEFAULT_LOAN,
+    activeOrPendingGrants: [ALL_ACTIONS_LOAN],
 };
 
 export const CAPITAL_STATE_ACTIVE: ICapitalState = {

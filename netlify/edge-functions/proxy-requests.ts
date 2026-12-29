@@ -11,7 +11,7 @@ export default async (request: Request, _context: any) => {
         url: SESSION_API_URL ?? '',
     };
 
-    const apis = realApiProxies({ session }, 'netlify');
+    const apis = realApiProxies({ session });
     const url = new URL(request.url);
 
     // Find the matching API proxy configuration based on the pathname.
